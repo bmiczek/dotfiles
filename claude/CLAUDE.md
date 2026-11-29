@@ -49,6 +49,24 @@ A repository's own CLAUDE.md wins where it conflicts with this file.
   that a smaller model could pick it up cold.
 - End each task with a short list of loose ends and offer to file them.
 
+## Orchestrators and spawned sessions
+- When you spawn a session (`create_session`), put in its prompt: your own
+  session ID (from `get_session`), a line saying "report updates to this
+  orchestrator session with `send_message`", and the issue or task it owns.
+- When you are a spawned session, send the orchestrator a short message with
+  `send_message` at each of these points: PR opened (with link), blocked or
+  needing a decision, and finished (PR green, or failed and why). Don't send
+  routine progress chatter.
+- If your prompt has no orchestrator ID, look for a parent session ID on your
+  own session (`get_session`) and report there. If there is none, skip this.
+- If you spawn sessions yourself, pass the original orchestrator's ID down so
+  they report to it as well as to you.
+- Each update is one or two lines: the issue or PR, the status, and what you
+  need from the orchestrator or me, if anything.
+- As the orchestrator, don't rely on updates alone: a session that dies may
+  never report, so check quiet ones with `get_session` before telling me
+  the status.
+
 ## Cost
 - Be frugal with tokens. Don't create artifacts, documents or extra files I
   didn't ask for.
