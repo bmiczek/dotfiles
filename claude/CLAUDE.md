@@ -27,9 +27,18 @@ A repository's own CLAUDE.md wins where it conflicts with this file.
 ## Before I see it
 - Run the repo's formatter, linter, type-check and tests before every push.
   I should never be the one to discover a formatting or lint failure in CI.
-- For non-trivial changes, before opening the PR run /code-review (or the
-  repo's equivalent) and a separate adversarial review by a subagent on a
-  cheaper model. Apply the cheap, mechanical fixes; tell me about the rest.
+- Review before opening the PR, sized to the change:
+  - Trivial (docs, config, renames): no review.
+  - Small (one purpose, roughly under 150 lines of logic, and no
+    change to how production handles auth, tenancy, money or
+    migrations): one subagent on a cheaper model, briefed to check
+    repo standards, the issue's acceptance criteria, and to hunt
+    for bugs adversarially.
+  - Larger or risky: /code-review (or the repo's equivalent) plus a
+    separate adversarial review by a subagent on a cheaper model.
+  Say in one line which size you picked and why. When unsure, go
+  one size up. Apply the cheap, mechanical fixes; tell me about
+  the rest.
 - For UI changes, check the result in the running app and critique it as a
   designer would, not only for function.
 - Verify before building: reproduce a reported bug before fixing it, and check
